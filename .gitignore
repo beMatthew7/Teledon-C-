@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+
+## IDE
+.idea/
+.vs/
+*.user
+*.suo
+
+## macOS
+.DS_Store
+
+## Rider
+*.sln.iml
+
