@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TeledonModel\TeledonModel.csproj" />
+      <ProjectReference Include="..\TeledonServer\TeledonServer.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Avalonia" Version="12.0.1" />
+      <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.0.0" />
+      <PackageReference Include="Avalonia.Desktop" Version="12.0.1" />
+      <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.1" />
+    </ItemGroup>
+
+</Project>
