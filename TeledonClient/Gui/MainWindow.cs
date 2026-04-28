@@ -60,7 +60,8 @@ public class MainWindow : Window, ITeledonObserver
         Height    = 720;
         MinWidth  = 900;
         MinHeight = 600;
- 
+        
+        this.Closing += OnWindowClosing;
         InitComponent();
     }
  
@@ -518,5 +519,17 @@ public class MainWindow : Window, ITeledonObserver
         _lblStatus.Text       = message;
         _lblStatus.Foreground = isError ? Brushes.Red : Brushes.Green;
         _lblStatus.IsVisible  = true;
+    }
+    private void OnWindowClosing(object? sender, WindowClosingEventArgs e)
+    {
+        try 
+        {
+            _controller.Logout(_volunteer, this); 
+            Console.WriteLine("Logout efectuat cu succes la închiderea ferestrei.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Eroare la logout automat: " + ex.Message);
+        }
     }
 }

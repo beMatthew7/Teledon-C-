@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using System;
 using TeledonClient.Gui;
 using TeledonClient.GUI;
+using TeledonNetwork.Network.Grpc;
 using TeledonNetwork.Network.JsonProtocol;
 
 namespace TeledonClient;
@@ -19,14 +20,14 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            string serverIP = "127.0.0.1"; // localhost
+            string serverIP = "127.0.0.1"; 
             int serverPort = 55557; 
 
             try
             {
                 Console.WriteLine($"Connecting to server at {serverIP}:{serverPort}...");
 
-                var serverProxy = new TeledonServicesJsonProxy(serverIP, serverPort);
+                var serverProxy = new TeledonGrpcProxy(serverIP, serverPort);
 
                 desktop.MainWindow = new LoginWindow(serverProxy);
             }
