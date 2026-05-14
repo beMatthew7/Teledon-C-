@@ -2,8 +2,12 @@
 
 namespace TeledonClient;
 
+
+
 class Program
 {
+    
+    
     [STAThread]
     public static void Main(string[] args) => BuildAvaloniaApp()
         .StartWithClassicDesktopLifetime(args);
@@ -13,3 +17,4 @@ class Program
             .UsePlatformDetect()
             .LogToTrace();
 }
+
